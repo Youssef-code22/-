@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <!-- Open Graph / Facebook / WhatsApp -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://your-link.vercel.app/"> <!-- حط لينك الموقع هنا -->
+        <meta property="og:title" content="عيد مبارك يا حبيبة ❤️✨">
+        <meta property="og:description" content="العيد فرحة، بس فرحتي السنة دي كتبتها بـ Code.. كل سنة وإحنا سوا.">
+        <meta property="og:image" content="https://i.ibb.co/LzNf9Lp/eid-gift.jpg"> <!-- تقدر تغير اللينك ده بصورة ليكم أو صورة ورد -->
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:title" content="عيد مبارك يا حبيبة ❤️✨">
+        <meta property="twitter:description" content="موقع صغير مخصوص عشان أقولك كل سنة وأنتِ طيبة.">
+        <meta property="twitter:image" content="https://i.ibb.co/LzNf9Lp/eid-gift.jpg">
+
+        <!-- Meta Tags الأساسية -->
+        <meta name="description" content="موقع معايدة خاص بمناسبة العيد">
+        <meta name="theme-color" content="#ff758c"> <!-- بيخلي شريط المتصفح في الموبايل لونه وردي رايق -->
+    <title> كل سنه وانتي طيبه </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff758c;
+            --secondary-color: #ff7eb3;
+            --text-color: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Reem Kufi', sans-serif;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        p {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .heart-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s transform ease;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        #surprise-area {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f2d74e;
+            top: -10px;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>كل سنة وأنتِ طيبة يا حبيبة! ❤️</h1>
+        <p>بمناسبة العيد، حبيت أعملك حاجة بسيطة تعبر عن اللي في قلبي.. دوسي على الزرار ده وشوفي المفاجأة</p>
+        
+        <button class="heart-btn" onclick="showSurprise()">دوس هنا ✨</button>
+
+        <div id="surprise-area">
+            <p style="font-weight: bold; font-size: 1.4rem;">"يا أحلى عيد في حياتي كلها" 🌸</p>
+            <p>ضحكتك هي العيدية الحقيقية، ربنا يخليكي ليا دايماً.</p>
+            <div style="font-size: 3rem;">🎁🍬🌙</div>
+        </div>
+    </div>
+
+    <script>
+        function showSurprise() {
+            // إظهار منطقة المفاجأة
+            document.getElementById('surprise-area').style.display = 'block';
+            
+            // تشغيل تأثير الـ Confetti (الورق الملون)
+            for(let i=0; i<100; i++) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = ['#ff758c', '#ff7eb3', '#f2d74e', '#55efc4'][Math.floor(Math.random()*4)];
+            confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+
+        // إضافة CSS الـ fall ديناميكياً
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
